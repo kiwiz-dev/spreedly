@@ -116,6 +116,26 @@ class Payment
     }
 
     /**
+     * Toggle the advanced vault setting for a payment method.
+     *
+     * @return \Tuurbo\Spreedly\Client
+     */
+    public function toggleAdvancedVault(bool $managed)
+    {
+        if (!$this->paymentToken) {
+            throw new Exceptions\MissingPaymentTokenException();
+        }
+
+        $params = [
+            'payment_method' => [
+                'managed' => $managed,
+            ],
+        ];
+
+        return $this->client->put('v1/payment_methods/'.$this->paymentToken.'/update_gratis.json', $params);
+    }
+
+    /**
      * Store/Vault a payment method to a third party, like Braintree or Quickpay.
      *
      * @param string $currency optional
