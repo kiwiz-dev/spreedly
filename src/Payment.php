@@ -84,13 +84,13 @@ class Payment
      *
      * @return \Tuurbo\Spreedly\Client
      */
-    public function retain()
+    public function retain(bool $attemptNetworkTokenization = false)
     {
         if (!$this->paymentToken) {
             throw new Exceptions\MissingPaymentTokenException();
         }
 
-        return $this->client->put('v1/payment_methods/'.$this->paymentToken.'/retain.json');
+        return $this->client->put('v1/payment_methods/'.$this->paymentToken.'/retain.json', [$attemptNetworkTokenization]);
     }
 
     /**
